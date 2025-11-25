@@ -1,261 +1,157 @@
 'use client'
 
-import { useState } from 'react'
+import { useI18n } from '@/lib/i18n'
 
 export default function Pricing() {
-  const [isMonthly, setIsMonthly] = useState(true)
+  const { t } = useI18n()
 
-  const plans = [
-    {
-      name: "Beta",
-      price: "0",
-      period: "giai đoạn thử nghiệm",
-      description: "Tham gia phát triển sản phẩm cùng chúng mình",
-      storage: "Lưu trữ 1GB (~800 lần cắt khách hàng)",
-      watermark: "Logo StyleMemory trên ảnh chia sẻ",
-      features: [
-        "Toàn bộ tính năng hiện tại",
-        "Hệ thống chụp 4 góc có hướng dẫn",
-        "Quản lý & tìm kiếm khách hàng",
-        "Ghi chú chi tiết từng lần cắt",
-        "Sao lưu cloud an toàn",
-        "Hỗ trợ trực tiếp từ team phát triển"
-      ],
-      cta: "Tham Gia Beta Test",
-      popular: false,
-      badge: "Miễn Phí"
-    },
-    {
-      name: "Early Adopter",
-      price: isMonthly ? "19,000" : "190,000",
-      period: isMonthly ? "/tháng" : "/năm",
-      description: "Ưu đãi đặc biệt cho những người dùng đầu tiên",
-      storage: "Lưu trữ 5GB (~4,000 lần cắt khách hàng)",
-      watermark: "Không logo hoặc thêm logo salon riêng",
-      features: [
-        "Tất cả tính năng Beta",
-        "Gỡ bỏ logo StyleMemory",
-        "Thêm logo/thương hiệu salon",
-        "Tham gia định hướng tính năng mới",
-        "Ưu đãi giá trọn đời (chưa tăng giá)",
-        "Trải nghiệm tính năng mới sớm nhất",
-        "Hỗ trợ 1-1 với founder"
-      ],
-      cta: "Ưu Đãi Early Adopter",
-      popular: true,
-      badge: "Giá Ưu Đãi"
-    },
-    {
-      name: "Pro",
-      price: isMonthly ? "39,000" : "390,000",
-      period: isMonthly ? "/tháng" : "/năm",
-      description: "Sẽ ra mắt khi có đủ tính năng advanced",
-      storage: "Lưu trữ 100GB + nhiều tính năng nâng cao",
-      watermark: "Tùy chỉnh hoàn toàn",
-      features: [
-        "Tất cả tính năng Early Adopter",
-        "Báo cáo & phân tích chi tiết",
-        "Quản lý nhóm nhân viên",
-        "Tích hợp calendar và booking",
-        "API cho tích hợp khác",
-        "White-label cho salon lớn",
-        "(Đang phát triển)"
-      ],
-      cta: "Coming Soon",
-      popular: false,
-      badge: "Sắp Ra Mắt"
-    }
+  const storageTiers = [
+    { size: '5GB', price: '29,000', clients: '~4,000' },
+    { size: '20GB', price: '79,000', clients: '~16,000' },
+    { size: '50GB', price: '149,000', clients: '~40,000' },
   ]
 
   return (
-    <section className="py-20 lg:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Beauty Pricing Header */}
+    <section className="py-24 bg-white">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-sm font-semibold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent uppercase tracking-wider mb-4">
-            💅 Gói Dịch Vụ Beta
+          <p className="text-sm font-medium text-rose-500 mb-3">{t('pricing.label')}</p>
+          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-4">
+            {t('pricing.title')}
           </h2>
-          <h3 className="text-3xl lg:text-5xl font-bold text-gray-900 mb-6">
-            ✨ Miễn Phí Giai Đoạn Beta
-            <span className="block bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">Cho Stylists Việt Nam</span>
-          </h3>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            💄 Tham gia cộng đồng stylist đầu tiên sử dụng StyleMemory và nhận ưu đãi đặc biệt
+          <p className="text-stone-500 max-w-xl mx-auto">
+            {t('pricing.subtitle')}
           </p>
-
-          {/* Beauty Toggle */}
-          <div className="flex items-center justify-center space-x-4">
-            <span className={`text-sm font-medium ${isMonthly ? 'text-pink-600' : 'text-gray-500'}`}>
-              💅 Tháng
-            </span>
-            <button
-              onClick={() => setIsMonthly(!isMonthly)}
-              className="relative inline-flex h-6 w-11 items-center rounded-full bg-gradient-to-r from-pink-200 to-purple-200 transition-colors focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
-            >
-              <span
-                className={`${
-                  isMonthly ? 'translate-x-1' : 'translate-x-6'
-                } inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-sm`}
-              />
-            </button>
-            <span className={`text-sm font-medium ${!isMonthly ? 'text-pink-600' : 'text-gray-500'}`}>
-              ✨ Năm
-              <span className="ml-1 text-pink-600 font-semibold">(Tiết kiệm 17%)</span>
-            </span>
-          </div>
         </div>
 
-        {/* Beauty Pricing Cards */}
-        <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
-          {plans.map((plan, index) => (
-            <div
-              key={index}
-              className={`relative rounded-2xl p-8 ${
-                plan.popular
-                  ? 'bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 text-white transform scale-105 shadow-2xl border-2 border-pink-300'
-                  : 'bg-gradient-to-br from-white to-pink-50 border-2 border-pink-200 shadow-lg hover:shadow-xl transition-all duration-300'
-              }`}
-            >
-              {/* Beauty Badge */}
-              {plan.badge && (
-                <div className={`absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full text-sm font-semibold ${
-                  plan.popular ? 'bg-gradient-to-r from-yellow-400 to-orange-400 text-black shadow-lg' : 'bg-gradient-to-r from-pink-200 to-purple-200 text-pink-800'
-                }`}>
-                  {plan.badge}
+        {/* Main Pricing Card */}
+        <div className="max-w-3xl mx-auto">
+          {/* Free Tier */}
+          <div className="bg-stone-900 text-white rounded-2xl p-8 md:p-10 mb-8">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+              <div>
+                <div className="inline-flex items-center px-3 py-1 bg-rose-500/20 text-rose-300 rounded-full text-sm mb-4">
+                  {t('pricing.free')}
                 </div>
-              )}
-
-              {/* Beauty Plan Header */}
-              <div className="text-center mb-8">
-                <h4 className={`text-2xl font-bold mb-2 ${plan.popular ? 'text-white' : 'text-gray-900'}`}>
-                  {plan.name}
-                </h4>
-                <p className={`text-sm mb-6 ${plan.popular ? 'text-pink-100' : 'text-gray-600'}`}>
-                  {plan.description}
+                <h3 className="text-2xl font-medium mb-2">{t('pricing.planName')}</h3>
+                <p className="text-stone-400">
+                  {t('pricing.planDesc')}
                 </p>
-
-                {/* Beauty Price */}
-                <div className="mb-4">
-                  <div className="flex items-baseline justify-center">
-                    {plan.price !== '0' && (
-                      <span className={`text-lg font-medium ${plan.popular ? 'text-pink-100' : 'text-gray-600'}`}>
-                        ₫
-                      </span>
-                    )}
-                    <span className={`text-5xl font-bold ${plan.popular ? 'text-white' : plan.price === '0' ? 'text-pink-600' : 'text-gray-900'}`}>
-                      {plan.price === '0' ? '💅 Miễn Phí' : plan.price.toLocaleString()}
-                    </span>
-                    <span className={`text-lg font-medium ml-1 ${plan.popular ? 'text-pink-100' : 'text-gray-600'}`}>
-                      {plan.period}
-                    </span>
-                  </div>
-                  {!isMonthly && plan.price !== '0' && (
-                    <div className={`text-sm mt-1 ${plan.popular ? 'text-pink-100' : 'text-gray-500'}`}>
-                      ₫{Math.round(parseInt(plan.price.replace(',', '')) / 12).toLocaleString()}/tháng nếu thanh toán năm
-                    </div>
-                  )}
-                </div>
-
-                {/* Beauty Storage Info */}
-                <div className={`text-sm mb-2 font-semibold ${plan.popular ? 'text-yellow-300' : 'text-pink-600'}`}>
-                  📱 {plan.storage}
-                </div>
-                <div className={`text-sm ${plan.popular ? 'text-pink-100' : 'text-gray-600'}`}>
-                  ✨ {plan.watermark}
-                </div>
               </div>
+              <div className="text-center md:text-right">
+                <div className="text-4xl font-light mb-1">{t('pricing.price')}</div>
+                <div className="text-stone-400">{t('pricing.priceNote')}</div>
+              </div>
+            </div>
 
-              {/* Beauty Features */}
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex items-start">
-                    <span className={`mr-3 mt-0.5 ${plan.popular ? 'text-yellow-300' : 'text-pink-500'}`}>
-                      💅
-                    </span>
-                    <span className={`text-sm ${plan.popular ? 'text-white' : 'text-gray-600'}`}>
-                      {feature}
-                    </span>
+            <div className="h-px bg-stone-800 my-8" />
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <p className="text-sm text-stone-400 mb-4">{t('pricing.includes')}</p>
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-3 text-stone-300">
+                    <svg className="w-5 h-5 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{t('pricing.storage')}</span>
                   </li>
-                ))}
-              </ul>
+                  <li className="flex items-center gap-3 text-stone-300">
+                    <svg className="w-5 h-5 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{t('pricing.multiAngle')}</span>
+                  </li>
+                  <li className="flex items-center gap-3 text-stone-300">
+                    <svg className="w-5 h-5 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{t('pricing.clientMgmt')}</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-sm text-stone-400 mb-4">&nbsp;</p>
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-3 text-stone-300">
+                    <svg className="w-5 h-5 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{t('pricing.cloudBackup')}</span>
+                  </li>
+                  <li className="flex items-center gap-3 text-stone-300">
+                    <svg className="w-5 h-5 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{t('pricing.portfolio')}</span>
+                  </li>
+                  <li className="flex items-center gap-3 text-stone-300">
+                    <svg className="w-5 h-5 text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{t('pricing.notesTracking')}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
 
-              {/* Beauty CTA Button */}
-              <button className={`w-full py-4 px-6 rounded-lg font-semibold text-lg transition-all duration-200 ${
-                plan.popular
-                  ? 'bg-white text-pink-600 hover:bg-pink-50 shadow-lg'
-                  : plan.name === 'Pro'
-                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-pink-500 to-purple-600 text-white hover:from-pink-600 hover:to-purple-700 shadow-lg'
-              }`} disabled={plan.name === 'Pro'}>
-                {plan.cta}
-              </button>
+          {/* Storage Upgrade */}
+          <div className="bg-stone-50 rounded-2xl p-8">
+            <h3 className="font-medium text-stone-900 mb-2">{t('pricing.moreStorage')}</h3>
+            <p className="text-stone-500 text-sm mb-6">
+              {t('pricing.moreStorageDesc')}
+            </p>
 
-              {/* Beauty Value Prop */}
-              {plan.name === 'Early Adopter' && (
-                <div className="mt-4 text-center text-sm text-pink-100">
-                  🎯 Giá ưu đãi trọn đời cho early adopter
+            <div className="grid sm:grid-cols-3 gap-4">
+              {storageTiers.map((tier, index) => (
+                <div
+                  key={index}
+                  className="bg-white p-5 rounded-xl border border-stone-200 text-center hover:border-stone-300 transition-colors"
+                >
+                  <div className="text-2xl font-medium text-stone-900 mb-1">{tier.size}</div>
+                  <div className="text-rose-500 font-medium mb-2">{tier.price}đ</div>
+                  <div className="text-xs text-stone-400">{tier.clients} {t('pricing.clients')}</div>
                 </div>
-              )}
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* FAQ Section */}
-        <div className="mt-20">
-          <h3 className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent text-center mb-12">
-            💄 Câu Hỏi Từ Stylists
-          </h3>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">
-                Giai đoạn beta có nghĩa là gì?
-              </h4>
-              <p className="text-gray-600 text-sm">
-                Chúng mình đang hoàn thiện sản phẩm dựa trên phản hồi thật từ thợ cắt tóc Việt Nam.
-                App đã hoạt động tốt nhưng vẫn liên tục được cải thiện theo góp ý của người dùng.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">
-                Tôi có thể đóng góp ý kiến như thế nào?
-              </h4>
-              <p className="text-gray-600 text-sm">
-                Beta tester có kênh liên lạc trực tiếp với team phát triển. Góp ý của bạn sẽ trực tiếp
-                ảnh hưởng đến tính năng mới và cách app hoạt động.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">
-                Dữ liệu có an toàn không?
-              </h4>
-              <p className="text-gray-600 text-sm">
-                Có! Hệ thống sao lưu cloud đã hoạt động ổn định. Dữ liệu được mã hóa và sao lưu
-                tự động mỗi ngày. Bạn cũng có thể xuất dữ liệu bất cứ lúc nào.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">
-                Giá Early Adopter có thay đổi không?
-              </h4>
-              <p className="text-gray-600 text-sm">
-                Không! Người đăng ký Early Adopter sẽ giữ mức giá này mãi mãi,
-                kể cả khi chúng mình tăng giá cho người dùng mới sau này.
-              </p>
-            </div>
+            <p className="text-xs text-stone-400 text-center mt-6">
+              {t('pricing.oneTime')}
+            </p>
           </div>
         </div>
 
-        {/* Trust Signals */}
-        <div className="mt-16 text-center">
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500">
-            <div className="flex items-center">
-              <span className="mr-2">📞</span>
-              <span>Hỗ trợ tiếng Việt</span>
+        {/* FAQ */}
+        <div className="mt-20 max-w-2xl mx-auto">
+          <h3 className="text-xl font-medium text-stone-900 text-center mb-10">
+            {t('pricing.faq')}
+          </h3>
+          <div className="space-y-6">
+            <div>
+              <h4 className="font-medium text-stone-900 mb-2">
+                {t('pricing.q1')}
+              </h4>
+              <p className="text-stone-500 text-sm">
+                {t('pricing.a1')}
+              </p>
             </div>
-            <div className="flex items-center">
-              <span className="mr-2">⚡</span>
-              <span>Kích hoạt tức thì</span>
+            <div>
+              <h4 className="font-medium text-stone-900 mb-2">
+                {t('pricing.q2')}
+              </h4>
+              <p className="text-stone-500 text-sm">
+                {t('pricing.a2')}
+              </p>
+            </div>
+            <div>
+              <h4 className="font-medium text-stone-900 mb-2">
+                {t('pricing.q3')}
+              </h4>
+              <p className="text-stone-500 text-sm">
+                {t('pricing.a3')}
+              </p>
             </div>
           </div>
         </div>

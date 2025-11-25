@@ -1,35 +1,42 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { I18nProvider } from "@/lib/i18n";
 
 const inter = Inter({
   subsets: ["latin"],
   display: 'swap',
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  display: 'swap',
+  variable: '--font-playfair',
+});
+
 export const metadata: Metadata = {
-  title: "StyleMemory - Ứng Dụng Quản Lý Salon Tóc Chuyên Nghiệp Cho Thợ Cắt Tóc Việt Nam",
-  description: "Nhớ kiểu tóc của mọi khách hàng với hệ thống chụp ảnh 4 góc. Tham gia cùng hơn 15,000 thợ cắt tóc Việt Nam sử dụng StyleMemory để xây dựng mối quan hệ khách hàng bền chặt và tăng doanh thu.",
-  keywords: "ứng dụng salon tóc, app thợ cắt tóc Việt Nam, quản lý khách hàng, chụp ảnh kiểu tóc, công cụ thợ cắt tóc, phần mềm salon",
-  authors: [{ name: "StyleMemory Team" }],
-  creator: "StyleMemory",
-  publisher: "StyleMemory",
+  title: "StyleMem - Discover Beauty Services Near You",
+  description: "Find the best salons, spas, and beauty professionals near you. Hair, nails, skincare, makeup, and more. Browse portfolios and book with confidence.",
+  keywords: "beauty salon, spa, nail salon, hair stylist, skincare, makeup artist, beauty services Vietnam, salon tóc, tiệm nail, spa làm đẹp",
+  authors: [{ name: "StyleMem Team" }],
+  creator: "StyleMem",
+  publisher: "StyleMem",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "StyleMemory - Không Bao Giờ Quên Kiểu Tóc Hoàn Hảo Của Khách Hàng",
-    description: "Ứng dụng chuyên nghiệp cho thợ cắt tóc Việt Nam. Hệ thống chụp 4 góc, lịch sử khách hàng, sao lưu cloud. Có gói miễn phí mãi mãi.",
-    url: "https://stylememory.vn",
-    siteName: "StyleMemory",
+    title: "StyleMem - Discover Beauty Services Near You",
+    description: "Find the best salons, spas, and beauty professionals near you. Hair, nails, skincare, makeup, and more.",
+    url: "https://stylemem.com",
+    siteName: "StyleMem",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ảnh màn hình ứng dụng StyleMemory"
+        alt: "StyleMem application screenshot"
       }
     ],
     locale: "vi_VN",
@@ -37,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "StyleMemory - Quản Lý Salon Tóc Chuyên Nghiệp",
-    description: "Tham gia cùng hơn 15,000 thợ cắt tóc Việt Nam sử dụng StyleMemory để nhớ kiểu tóc mọi khách hàng và phát triển business.",
+    title: "StyleMem - Discover Beauty Services Near You",
+    description: "Find the best salons, spas, and beauty professionals near you. Hair, nails, skincare, makeup, and more.",
     images: ["/twitter-image.png"],
   },
   robots: {
@@ -65,9 +72,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} antialiased`}
+        className={`${inter.className} ${playfair.variable} antialiased`}
       >
-        {children}
+        <I18nProvider>
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

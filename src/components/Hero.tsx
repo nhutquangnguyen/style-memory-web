@@ -1,235 +1,151 @@
 'use client'
 
 import { useState } from 'react'
+import { useI18n } from '@/lib/i18n'
 
 export default function Hero() {
   const [email, setEmail] = useState('')
+  const { t } = useI18n()
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle email submission
     console.log('Email submitted:', email)
   }
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-900 to-purple-950 text-white flex items-center">
-      {/* Enhanced Background Pattern with Instagram-inspired aesthetics */}
-      <div className="absolute inset-0">
-        {/* Gradient mesh background */}
-        <div className="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-purple-500/10 to-indigo-500/5"></div>
-
-        {/* Floating blurred elements */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-pink-400/20 to-purple-400/20 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-gradient-to-r from-purple-400/15 to-indigo-400/15 rounded-full mix-blend-overlay filter blur-2xl animate-pulse" style={{animationDelay: '2s'}}></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-r from-rose-400/10 to-pink-400/10 rounded-full mix-blend-overlay filter blur-xl animate-pulse" style={{animationDelay: '4s'}}></div>
-
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
+    <section className="relative min-h-[90vh] flex items-center bg-stone-900 text-white pt-16">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" style={{
           backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-          backgroundSize: '30px 30px'
-        }}></div>
+          backgroundSize: '40px 40px'
+        }} />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-6xl mx-auto px-6 py-20">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column - Enhanced Copy with Instagram-inspired typography */}
-          <div className="space-y-12">
-            {/* Early Phase Badge - More prominent */}
-            <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500/20 to-purple-500/20 backdrop-blur-md rounded-2xl border border-white/20 shadow-2xl">
-              <div className="w-3 h-3 bg-gradient-to-r from-orange-400 to-pink-400 rounded-full mr-3 animate-pulse"></div>
-              <span className="text-orange-200 font-medium">🚀 Giai đoạn sớm - Tham gia cùng những thợ cắt tóc đầu tiên!</span>
+          {/* Left Column - Copy */}
+          <div className="space-y-8">
+            {/* Beta Badge */}
+            <div className="inline-flex items-center px-4 py-2 bg-white/10 rounded-full border border-white/20">
+              <span className="w-2 h-2 bg-rose-400 rounded-full mr-2 animate-pulse" />
+              <span className="text-sm text-stone-300">{t('hero.badge')}</span>
             </div>
 
-            {/* Main Headline - Big, bold, capitalized (2024 trend) */}
-            <div className="space-y-6">
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-none tracking-tight">
-                <span className="block bg-gradient-to-r from-white via-pink-100 to-purple-100 bg-clip-text text-transparent drop-shadow-2xl">
-                  SALON
-                </span>
-                <span className="block bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 bg-clip-text text-transparent">
-                  MEMORY
-                </span>
-              </h1>
-
-              {/* Subtitle with modern styling */}
-              <p className="text-2xl md:text-3xl font-bold text-transparent bg-gradient-to-r from-pink-200 to-purple-200 bg-clip-text">
-                CHUYÊN NGHIỆP
-              </p>
-            </div>
-
-            {/* Enhanced description */}
+            {/* Main Headline */}
             <div className="space-y-4">
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed font-light">
-                Ghi nhớ mọi kiểu tóc khách hàng một cách
-                <span className="font-semibold text-pink-200"> chuyên nghiệp</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight">
+                {t('hero.title1')}
+                <span className="block font-normal text-rose-300">{t('hero.title2')}</span>
+              </h1>
+              <p className="text-xl text-stone-300 font-light">
+                {t('hero.subtitle')}
               </p>
+            </div>
 
-              {/* Feature highlights with modern cards */}
-              <div className="flex flex-wrap gap-3 mt-6">
-                <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                  <span className="text-pink-200 font-medium">📸 Chụp đa góc</span>
-                </div>
-                <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                  <span className="text-purple-200 font-medium">☁️ Cloud backup</span>
-                </div>
-                <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                  <span className="text-indigo-200 font-medium">🔍 Tìm kiếm nhanh</span>
-                </div>
+            {/* Description */}
+            <p className="text-stone-400 leading-relaxed max-w-md">
+              {t('hero.description')}
+            </p>
+
+            {/* Feature highlights */}
+            <div className="flex flex-wrap gap-3">
+              <div className="px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-sm text-stone-300">
+                {t('hero.feature1')}
+              </div>
+              <div className="px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-sm text-stone-300">
+                {t('hero.feature2')}
+              </div>
+              <div className="px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-sm text-stone-300">
+                {t('hero.feature3')}
               </div>
             </div>
 
-            {/* Modern Email Capture Form - Instagram-inspired */}
-            <div className="space-y-6 max-w-lg">
-              <form onSubmit={handleEmailSubmit} className="relative">
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <div className="flex-1 relative">
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="your@email.com"
-                      className="w-full px-6 py-5 bg-white/95 backdrop-blur-sm border-0 rounded-2xl text-gray-900 placeholder-gray-500 text-lg font-medium focus:outline-none focus:ring-4 focus:ring-pink-300/50 focus:bg-white shadow-2xl transition-all duration-300"
-                      required
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="px-8 py-5 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-bold rounded-2xl text-lg hover:from-pink-400 hover:via-purple-400 hover:to-indigo-400 transform hover:scale-105 transition-all duration-300 shadow-2xl border-2 border-white/20"
-                  >
-                    <span className="flex items-center gap-2">
-                      BẮT ĐẦU MIỄN PHÍ
-                      <span className="text-xl">✨</span>
-                    </span>
-                  </button>
-                </div>
-              </form>
-
-              {/* Trust Indicators with modern design */}
-              <div className="flex flex-wrap items-center gap-4 text-sm">
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
-                  <span className="text-green-300">✓</span>
-                  <span className="text-white/90">Miễn phí mãi mãi</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
-                  <span className="text-blue-300">🚫</span>
-                  <span className="text-white/90">Không cần thẻ tín dụng</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
-                  <span className="text-purple-300">⚡</span>
-                  <span className="text-white/90">Thiết lập 2 phút</span>
-                </div>
+            {/* Email Form */}
+            <form onSubmit={handleEmailSubmit} className="max-w-md">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t('hero.emailPlaceholder')}
+                  className="flex-1 px-5 py-3.5 bg-white text-stone-900 placeholder-stone-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="px-6 py-3.5 bg-rose-500 text-white font-medium rounded-xl hover:bg-rose-600 transition-colors"
+                >
+                  {t('hero.startFree')}
+                </button>
               </div>
-            </div>
+              <p className="mt-3 text-xs text-stone-500">
+                {t('hero.trust')}
+              </p>
+            </form>
           </div>
 
-          {/* Right Column - Modern Instagram-inspired Phone Mockup */}
-          <div className="relative flex justify-center">
+          {/* Right Column - App Preview */}
+          <div className="relative flex justify-center lg:justify-end">
             {/* Phone Frame */}
-            <div className="relative w-72 h-[580px] bg-gradient-to-b from-gray-800 to-gray-900 rounded-[3rem] p-2 shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700">
+            <div className="relative w-64 h-[500px] bg-stone-800 rounded-[2.5rem] p-2 shadow-2xl">
               {/* Screen */}
-              <div className="w-full h-full bg-black rounded-[2.5rem] overflow-hidden relative border-4 border-gray-700">
+              <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden">
                 {/* Status Bar */}
-                <div className="bg-black text-white p-2 px-4">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="font-medium">9:41</span>
-                    <span className="text-green-400">📶 🔋</span>
+                <div className="bg-stone-100 px-6 py-2 flex justify-between items-center text-xs text-stone-500">
+                  <span>9:41</span>
+                  <span>100%</span>
+                </div>
+
+                {/* App Header */}
+                <div className="bg-white border-b border-stone-100 p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-stone-900 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-xs font-semibold">SM</span>
+                    </div>
+                    <div>
+                      <p className="font-medium text-stone-900 text-sm">StyleMemory</p>
+                      <p className="text-xs text-stone-400">{t('hero.appClient')} Minh Anh</p>
+                    </div>
                   </div>
                 </div>
 
-                {/* App Content */}
-                <div className="bg-gradient-to-b from-white to-gray-50 h-full">
-                  {/* Header */}
-                  <div className="bg-white border-b border-gray-100 p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-gradient-to-br from-pink-400 to-purple-500 rounded-lg flex items-center justify-center">
-                        <span className="text-white font-bold text-xs">SM</span>
+                {/* Story Highlights */}
+                <div className="p-4 border-b border-stone-100">
+                  <div className="flex gap-3">
+                    {[t('cat.hair'), t('cat.nails'), t('cat.skincare')].map((label, i) => (
+                      <div key={label} className="flex flex-col items-center gap-1">
+                        <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                          i === 0 ? 'bg-rose-100 border-2 border-rose-300' : 'bg-stone-100'
+                        }`}>
+                          <span className="text-xs text-stone-500">{i + 1}</span>
+                        </div>
+                        <span className="text-xs text-stone-500">{label}</span>
                       </div>
-                      <div className="flex-1">
-                        <h3 className="font-bold text-gray-900 text-sm">StyleMemory</h3>
-                        <p className="text-gray-500 text-xs">Minh Anh • VIP Client</p>
-                      </div>
-                      <div className="bg-pink-50 px-2 py-1 rounded-full">
-                        <span className="text-xs text-pink-600 font-semibold">💅</span>
-                      </div>
-                    </div>
+                    ))}
                   </div>
+                </div>
 
-                  {/* Story Highlights */}
-                  <div className="p-4 border-b border-gray-100">
-                    <div className="flex gap-4 overflow-x-auto">
-                      <div className="flex flex-col items-center gap-2 min-w-0">
-                        <div className="w-12 h-12 bg-gradient-to-br from-pink-200 to-rose-300 rounded-full flex items-center justify-center border-2 border-pink-300">
-                          <span className="text-sm">✨</span>
-                        </div>
-                        <span className="text-xs text-gray-600">Cuts</span>
-                      </div>
-                      <div className="flex flex-col items-center gap-2 min-w-0">
-                        <div className="w-12 h-12 bg-gradient-to-br from-purple-200 to-pink-300 rounded-full flex items-center justify-center border-2 border-purple-300">
-                          <span className="text-sm">🎨</span>
-                        </div>
-                        <span className="text-xs text-gray-600">Color</span>
-                      </div>
-                      <div className="flex flex-col items-center gap-2 min-w-0">
-                        <div className="w-12 h-12 bg-gradient-to-br from-rose-200 to-pink-300 rounded-full flex items-center justify-center border-2 border-rose-300">
-                          <span className="text-sm">💫</span>
-                        </div>
-                        <span className="text-xs text-gray-600">Style</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Instagram-style Grid */}
-                  <div className="p-2">
-                    <div className="grid grid-cols-3 gap-1">
-                      {[1,2,3,4,5,6,7,8,9].map((i) => (
-                        <div key={i} className="aspect-square bg-gradient-to-br from-pink-100 to-purple-100 rounded flex items-center justify-center">
-                          <span className="text-lg opacity-50">
-                            {i % 3 === 1 ? '✨' : i % 3 === 2 ? '💖' : '🌟'}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Bottom Navigation */}
-                  <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4">
-                    <div className="flex justify-around">
-                      <div className="text-pink-500">📷</div>
-                      <div className="text-gray-400">🔍</div>
-                      <div className="text-gray-400">📊</div>
-                      <div className="text-gray-400">👤</div>
-                    </div>
+                {/* Photo Grid */}
+                <div className="p-2">
+                  <div className="grid grid-cols-3 gap-1">
+                    {[...Array(9)].map((_, i) => (
+                      <div key={i} className="aspect-square bg-gradient-to-br from-stone-100 to-stone-200 rounded" />
+                    ))}
                   </div>
                 </div>
               </div>
 
               {/* Notch */}
-              <div className="absolute top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-black rounded-full"></div>
+              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-20 h-6 bg-stone-800 rounded-b-xl" />
             </div>
 
-            {/* Modern Floating Elements */}
-            <div className="absolute -top-6 -right-6 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-3 rounded-2xl text-sm font-bold animate-bounce shadow-2xl border-2 border-white/30 backdrop-blur-sm">
-              <span className="flex items-center gap-2">
-                ⚡ Real-time Sync
-              </span>
+            {/* Floating Labels */}
+            <div className="absolute -top-4 -right-4 bg-white text-stone-900 px-3 py-2 rounded-lg shadow-lg text-sm font-medium">
+              {t('hero.realTimeSync')}
             </div>
-
-            <div className="absolute -bottom-6 -left-6 bg-gradient-to-r from-rose-500 to-pink-500 text-white px-4 py-3 rounded-2xl text-sm font-bold animate-pulse shadow-2xl border-2 border-white/30 backdrop-blur-sm">
-              <span className="flex items-center gap-2">
-                ☁️ Auto Backup
-              </span>
-            </div>
-
-            <div className="absolute top-20 -left-8 bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-3 py-2 rounded-xl text-xs font-bold shadow-xl border-2 border-white/30 backdrop-blur-sm">
-              <span className="flex items-center gap-1">
-                ✨ AI Powered
-              </span>
-            </div>
-
-            <div className="absolute bottom-32 -right-8 bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-3 py-2 rounded-xl text-xs font-bold shadow-xl border-2 border-white/30 backdrop-blur-sm">
-              <span className="flex items-center gap-1">
-                🏆 Pro Features
-              </span>
+            <div className="absolute -bottom-4 -left-4 bg-white text-stone-900 px-3 py-2 rounded-lg shadow-lg text-sm font-medium">
+              {t('hero.autoBackup')}
             </div>
           </div>
         </div>

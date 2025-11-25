@@ -152,7 +152,7 @@ export async function generateMetadata({ params }: StorePageProps) {
   const { store } = result
 
   return {
-    title: `${store.name} - Style Memory`,
+    title: `${store.name} - StyleMem`,
     description: `Visit ${store.name}${store.address ? ` located at ${store.address}` : ''}. Contact us at ${store.phone || 'our store'}.`,
     openGraph: {
       title: store.name,

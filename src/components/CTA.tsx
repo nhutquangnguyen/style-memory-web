@@ -1,18 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import { useI18n } from '@/lib/i18n'
 
 export default function CTA() {
   const [email, setEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const { t } = useI18n()
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
     setIsSubmitted(true)
     console.log('Email submitted:', email)
 
-    // Reset after 3 seconds
     setTimeout(() => {
       setIsSubmitted(false)
       setEmail('')
@@ -20,139 +20,77 @@ export default function CTA() {
   }
 
   return (
-    <section className="py-20 lg:py-32 bg-gradient-to-br from-pink-600 via-rose-500 to-purple-700 text-white relative overflow-hidden">
-      {/* Beauty Background Elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-white rounded-full mix-blend-overlay filter blur-xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-pink-300 rounded-full mix-blend-overlay filter blur-xl animate-pulse animation-delay-1000"></div>
-        <div className="absolute top-3/4 left-1/2 w-24 h-24 bg-purple-300 rounded-full mix-blend-overlay filter blur-xl animate-pulse animation-delay-2000"></div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-
-        {/* Beauty Beta Badge */}
-        <div className="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-8 border border-white/30">
-          <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3 animate-pulse"></span>
-          <span>💄 Giai đoạn beta - Tham gia cộng đồng stylists Việt Nam</span>
+    <section className="py-24 bg-stone-900 text-white">
+      <div className="max-w-3xl mx-auto px-6 text-center">
+        {/* Badge */}
+        <div className="inline-flex items-center px-4 py-2 bg-white/10 rounded-full mb-8">
+          <span className="w-2 h-2 bg-rose-400 rounded-full mr-2 animate-pulse" />
+          <span className="text-sm text-stone-300">{t('ctaPage.badge')}</span>
         </div>
 
-        {/* Main CTA Headline */}
-        <h2 className="text-4xl lg:text-6xl font-bold mb-6">
-          Tham Gia Xây Dựng
-          <span className="block bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
-            Sản Phẩm Cho Thợ Cắt Tóc Việt Nam
-          </span>
+        {/* Headline */}
+        <h2 className="text-3xl md:text-4xl font-light mb-4">
+          {t('ctaPage.title')}
         </h2>
-
-        <p className="text-xl lg:text-2xl text-indigo-100 mb-12 max-w-4xl mx-auto">
-          Hãy cùng chúng mình hoàn thiện StyleMemory dựa trên nhu cầu thật của thợ cắt tóc Việt Nam.
-          <span className="block mt-2 font-semibold text-yellow-300">Góp ý của bạn sẽ trực tiếp định hướng sản phẩm.</span>
+        <p className="text-stone-400 mb-10">
+          {t('ctaPage.subtitle')}
         </p>
 
-        {/* Benefits Reminder */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <div className="text-2xl mb-2">🛠️</div>
-            <div className="font-semibold mb-1">Ảnh hưởng trực tiếp</div>
-            <div className="text-sm text-indigo-200">Góp ý của bạn thành tính năng thật</div>
-          </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <div className="text-2xl mb-2">🆓</div>
-            <div className="font-semibold mb-1">Miễn phí giai đoạn beta</div>
-            <div className="text-sm text-indigo-200">Dùng thử tất cả tính năng không giới hạn</div>
-          </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <div className="text-2xl mb-2">🚀</div>
-            <div className="font-semibold mb-1">Ưu đãi early adopter</div>
-            <div className="text-sm text-indigo-200">Giá đặc biệt cho người dùng đầu tiên</div>
-          </div>
-        </div>
-
-        {/* Email Capture Form */}
-        <div className="max-w-md mx-auto mb-12">
+        {/* Email Form */}
+        <div className="max-w-md mx-auto mb-10">
           {!isSubmitted ? (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email để nhận thông tin beta test"
-                className="w-full px-6 py-4 rounded-lg text-gray-900 placeholder-gray-500 text-lg font-medium focus:outline-none focus:ring-4 focus:ring-yellow-300"
+                placeholder={t('hero.emailPlaceholder')}
+                className="flex-1 px-5 py-3.5 bg-white text-stone-900 placeholder-stone-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300"
                 required
               />
               <button
                 type="submit"
-                className="w-full px-8 py-4 bg-gradient-to-r from-pink-400 via-rose-400 to-purple-500 text-white font-bold rounded-lg text-lg hover:from-pink-300 hover:to-purple-400 transform hover:scale-105 transition-all duration-200 shadow-xl border-2 border-white/30"
+                className="px-6 py-3.5 bg-rose-500 text-white font-medium rounded-xl hover:bg-rose-600 transition-colors"
               >
-                💅 Tham Gia Beta - Miễn Phí
+                {t('cta.button')}
               </button>
             </form>
           ) : (
-            <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-4 rounded-lg font-semibold border-2 border-white/30 shadow-xl">
-              ✨ Cảm ơn! Chúng mình sẽ liên hệ với thông tin beta test 💅
+            <div className="px-6 py-4 bg-white/10 rounded-xl">
+              <p className="text-stone-200">{t('ctaPage.thanks')}</p>
             </div>
           )}
         </div>
 
         {/* Trust Signals */}
-        <div className="space-y-4 text-indigo-200">
-          <p className="text-sm">
-            ✨ <strong className="text-white">Không cần thẻ tín dụng</strong> •
-            <strong className="text-white"> Không phí thiết lập</strong> •
-            <strong className="text-white"> Hủy bất cứ lúc nào</strong>
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm opacity-75">
-            <span>🔒 Dữ liệu được mã hóa an toàn</span>
-            <span>📱 App di động thân thiện</span>
-            <span>🇻🇳 Được tạo bởi team Việt Nam</span>
-            <span>🚀 Đang trong giai đoạn beta</span>
-          </div>
+        <div className="flex flex-wrap justify-center gap-6 text-sm text-stone-500">
+          <span>{t('ctaPage.trust1')}</span>
+          <span>•</span>
+          <span>{t('ctaPage.trust2')}</span>
+          <span>•</span>
+          <span>{t('ctaPage.trust3')}</span>
         </div>
 
-        {/* Beta Features */}
-        <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-yellow-300">Beta</div>
-            <div className="text-sm text-pink-200">Giai Đoạn Thử Nghiệm</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-yellow-300">Đa Góc</div>
-            <div className="text-sm text-pink-200">Hệ Thống Chụp Ảnh</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-yellow-300">100%</div>
-            <div className="text-sm text-pink-200">Made in Vietnam</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-yellow-300">Miễn Phí</div>
-            <div className="text-sm text-pink-200">Dùng Thử Beta</div>
-          </div>
-        </div>
-
-        {/* Final Push */}
-        <div className="mt-16 max-w-2xl mx-auto">
-          <h3 className="text-2xl font-bold mb-4">
-            Cùng Xây Dựng Sản Phẩm Tốt Nhất Cho Thợ Cắt Tóc
-          </h3>
-          <p className="text-lg text-indigo-100 mb-8">
-            Chúng mình tin rằng sản phẩm tốt nhất được tạo ra từ sự góp ý của người dùng thật.
-            Tham gia beta để cùng định hướng StyleMemory theo nhu cầu của thợ cắt tóc Việt Nam.
-          </p>
-
-          {/* Beauty App Store Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <div className="bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl px-6 py-3 flex items-center space-x-3 hover:from-gray-700 hover:to-gray-800 transition-all cursor-pointer border border-white/20 shadow-lg">
-              <div className="text-2xl">💅</div>
+        {/* App Coming Soon */}
+        <div className="mt-16 pt-10 border-t border-stone-800">
+          <p className="text-stone-500 text-sm mb-6">{t('ctaPage.comingSoon')}</p>
+          <div className="flex justify-center gap-4">
+            <div className="flex items-center gap-3 bg-white/5 rounded-xl px-5 py-3 border border-stone-700">
+              <svg className="w-6 h-6 text-stone-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
               <div className="text-left">
-                <div className="text-xs text-gray-300">Sắp có trên</div>
-                <div className="text-lg font-semibold">App Store</div>
+                <p className="text-xs text-stone-500">{t('ctaPage.comingSoon')}</p>
+                <p className="text-sm font-medium text-stone-300">{t('ctaPage.appStore')}</p>
               </div>
             </div>
-            <div className="bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl px-6 py-3 flex items-center space-x-3 hover:from-gray-700 hover:to-gray-800 transition-all cursor-pointer border border-white/20 shadow-lg">
-              <div className="text-2xl">✨</div>
+            <div className="flex items-center gap-3 bg-white/5 rounded-xl px-5 py-3 border border-stone-700">
+              <svg className="w-6 h-6 text-stone-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+              </svg>
               <div className="text-left">
-                <div className="text-xs text-gray-300">Sắp có trên</div>
-                <div className="text-lg font-semibold">Google Play</div>
+                <p className="text-xs text-stone-500">{t('ctaPage.comingSoon')}</p>
+                <p className="text-sm font-medium text-stone-300">{t('ctaPage.playStore')}</p>
               </div>
             </div>
           </div>
